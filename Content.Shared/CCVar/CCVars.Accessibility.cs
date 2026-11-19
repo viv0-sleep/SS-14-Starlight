@@ -26,11 +26,11 @@ public sealed partial class CCVars
             "Toggles displaying names with individual colors.");
 
 
-    /// <summary>
-    ///     Toggle for changing the font to something more pixelated that recreates the original SS13 runechat font style.
-    /// <summary>
+/// <summary>
+    /// If enabled, switches the in-game chat font and the character's name font to a pixelated font reminiscent of SS13's font.
+    /// </summary>
     public static readonly CVarDef<bool> AccessibilitySS13Font =
-        CVarDef.Create("accessibility.ss13_font", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+            CVarDef.Create("accessibility.ss13_font", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     ///     Screen shake intensity slider, controlling the intensity of the CameraRecoilSystem.

@@ -1084,7 +1084,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (!_configurationManager.GetCVar(CCVars.AccessibilitySS13Font))
         {
             fonttype = "SS13Default";
-
+        }
         // Apply default styling before the font tag so it does not replace a language's custom font.
         if (fonttype == "Default")
         {
@@ -1102,7 +1102,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             ("fontSize", language.Speech.FontSize ?? speech.FontSize),
             ("message", message));
     }
-    }
+
     // Starlight - End
 
     /// <summary>
