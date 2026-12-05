@@ -59,7 +59,7 @@ public sealed partial class LimbSystem : SharedLimbSystem
                     }
                 }
                 if (TryComp<HandsComponent>(body, out var hands))
-                    _hands.AddHand((body, hands), BodySystem.GetPartSlotContainerId(slot), limb.Comp.Symmetry == BodyPartSymmetry.Left ? HandLocation.Left : HandLocation.Right);
+                    _hands.AddHand((body, hands), BodySystem.GetPartSlotContainerId(slot), GetHandLocation(limb));
                 break;
             case BodyPartType.Leg:
                 EnsureLimbChildSlots(limb);
@@ -79,6 +79,8 @@ public sealed partial class LimbSystem : SharedLimbSystem
                 }
                 break;
             case BodyPartType.Foot:
+                break;
+            default:
                 break;
         }
         RaiseLimbAttachedEvent(body, limb);
@@ -108,17 +110,6 @@ public sealed partial class LimbSystem : SharedLimbSystem
         }
     }
 
-    private void RaiseLimbAttachedEvent(Entity<HumanoidAppearanceComponent> body, Entity<BodyPartComponent> limb)
-    {
-        var @event = new LimbAttachedEvent
-        {
-            Limb = limb,
-            Body = body
-        };
-        RaiseLocalEvent(body, ref @event);
-        RaiseLocalEvent(limb, ref @event);
-    }
-
     private void RemoveLimb(Entity<TransformComponent, HumanoidAppearanceComponent, BodyComponent> body, Entity<TransformComponent, MetaDataComponent, BodyPartComponent> limb)
     {
         if (TryComp(limb, out CustomLimbComponent? customLimb)
@@ -146,7 +137,7 @@ public sealed partial class LimbSystem : SharedLimbSystem
 
                     foreach (var containedEnt in child.ContainedEntities)
                     {
-                        if (TryComp(containedEnt, out OrganComponent? _))if (TryComp(containedEnt, out TransformComponent? transform) && TryComp(containedEnt, out MetaDataComponent? metaData))
+                        if (TryComp(containedEnt, out OrganComponent? _))if (TryComp(containedEnt, out TransformComponent? _) && TryComp(containedEnt, out MetaDataComponent? _))
                         {
                             var ev = new SurgeryOrganExtracted(body, limb, containedEnt, body);
                             RaiseLocalEvent(containedEnt, ref ev);
